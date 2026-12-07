@@ -55,9 +55,9 @@ Explanation: If we place a food bucket at every empty index as shown, the hamste
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 7.7 MB  
-**Submitted:** 2026-12-07T10:36:06.639Z  
+**Runtime:** 5 ms (beats 14.77%)  
+**Memory:** 12.9 MB (beats 65.77%)  
+**Submitted:** 2026-12-07T10:40:13.183Z  
 
 ```cpp
 class Solution {
@@ -65,14 +65,13 @@ public:
     int minimumBuckets(string s) {
         int n=s.size();
         int food=0;
-        if(n==1) return -1;
         for(int i=0;i<n;i++){
             if(s[i]=='H'){
                 if(i+1<n && s[i+1]=='.' ){
                     food++;
                     i+=2;
                 }
-                else if(s[i-1]=='.' && i-1>=0){
+                else if(i-1>=0 && s[i-1]=='.'){
                     food++;
                 }
                 else return -1;
