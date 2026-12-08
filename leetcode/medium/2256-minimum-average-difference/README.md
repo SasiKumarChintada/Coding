@@ -57,38 +57,36 @@ The average difference of index 0 is: |0 / 1 - 0| = |0 - 0| = 0.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.1 MB  
-**Submitted:** 2026-12-08T08:34:01.614Z  
+**Runtime:** 15 ms (beats 6.74%)  
+**Memory:** 94.6 MB (beats 12.94%)  
+**Submitted:** 2026-12-08T10:11:47.128Z  
 
 ```cpp
 class Solution {
 public:
     int minimumAverageDifference(vector<int>& nums) {
         int n=nums.size();
-        vector<int>pre(n),suff(n);
+        vector<long long>pre(n),suff(n);
         pre[0]=nums[0];
-        cout<<pre[0]<<" ";
         for(int i=1;i<n;i++){
             pre[i]=pre[i-1]+nums[i];
-            cout<<pre[i]<<" ";
         }
-        cout<<endl;
         suff[n-1]=nums[n-1];
-        cout<<suff[n-1]<<" ";
         for(int i=n-2;i>=0;i--){
             suff[i]=suff[i+1]+nums[i];
-            cout<<suff[i]<<" ";
         }
-        cout<<endl;
-        int mini=INT_MAX;
+        long long mini=LLONG_MAX;
+        int ans=0;
+        long long store=0;
         for(int i=0;i<n-1;i++){
-            cout<<pre[i]/(i+1)<<" "<<suff[n-i-2]/(n-i)<<" "; 
-            cout<<endl;
-            mini= min(mini,abs(pre[i]/(i+1) - suff[n-i-2]/(n-i)));
+            store=mini;
+            mini= min(mini,abs(pre[i]/(i+1) - suff[i+1]/(n-i-1))); 
+            if(mini<store) ans=i;
         }
-        
-        return mini;
+        store=mini;
+        mini=min(mini,pre[n-1]/n);
+        if(mini<store) return n-1;
+        return ans;
     }
 };
 ```
