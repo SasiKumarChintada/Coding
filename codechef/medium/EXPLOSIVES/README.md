@@ -67,7 +67,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:18:02.571Z  
+**Submitted:** 2026-12-09T15:33:57.711Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -86,17 +86,33 @@ int main() {
 	    unordered_map<int,int>freq;
 	    int ans=0;
 	    for(int x:a) freq[x]++;
-	    for(int i=0;i<m;i++){
-	        if(freq[b[i]]>b[i]) freq.erase(b[i]);
-	    }
-	    vector<int>st;
-	    for(auto &p:freq){
-	        while(p.second>0){
-	            st.push_back(p.first);
+	    sort(b.rbegin(),b.rend());
+	    int ans=0;
+	    int total=n;
+	    for(int x:b){
+	        int op1=0;
+	        for(auto &p:freq){
+	            if(p.first<=x) op1+=p.second;
+	        }
+	        int op2=min(total,x);
+	        ans++;
+	        if(op1>=op2){
+	            auto it=freq.begin();
+	            while(it!=freq.end()){
+	                if(it->first<=x){
+	                    total-=it->second;
+	                    it=freq.erase(it);
+	                }
+	            }
+	        }
+	        else{
+	            int rem=op2;
+	            total-=rem;
+	            while(rem>0 && !freq.empty()){
+	                if(it)
+	            }
 	        }
 	    }
-	    
-	}
 
 }
 
