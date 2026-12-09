@@ -1,0 +1,22 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	// your code goes here
+	int t;
+	cin>>t;
+	while(t--){
+	    int n;
+	    cin>>n;
+	    vector<int>nums(n);
+	    for(int &x:nums) cin>>x;
+	    vector<int>pre(n);
+	    pre[0]=nums[0];
+	    for(int i=1;i<n;i++){
+	        pre[i]=min(pre[i-1],nums[i]);
+	    }
+	    int sum=std::accumulate(pre.begin(), pre.end(), 0);
+	    cout<<sum<<endl;
+	}
+
+}
