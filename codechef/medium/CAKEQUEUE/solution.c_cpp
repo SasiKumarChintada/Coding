@@ -10,7 +10,15 @@ int main() {
 	    cin>>n;
 	    vector<int>nums(n);
 	    for(int &x:nums) cin>>x;
-	    
+	    vector<pair<int,int>>pep(n);
+	    for(int i=0;i<n;i++){
+	        pep[i].second=i+1;
+	    }
+	    sort(pep.begin(),pep.end());
+	    for(int i=0;i<n;i++){
+	        cout<<pep[i].second;
+	    }
+	    cout<<endl;
 	}
 
 }
