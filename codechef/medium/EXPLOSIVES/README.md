@@ -67,7 +67,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:11:59.500Z  
+**Submitted:** 2026-12-09T15:18:02.571Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -87,8 +87,15 @@ int main() {
 	    int ans=0;
 	    for(int x:a) freq[x]++;
 	    for(int i=0;i<m;i++){
-	        if(freq[b[i]]>b[i]) freq.erase
+	        if(freq[b[i]]>b[i]) freq.erase(b[i]);
 	    }
+	    vector<int>st;
+	    for(auto &p:freq){
+	        while(p.second>0){
+	            st.push_back(p.first);
+	        }
+	    }
+	    
 	}
 
 }
