@@ -67,7 +67,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T14:56:57.299Z  
+**Submitted:** 2026-12-09T15:11:59.500Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -80,7 +80,15 @@ int main() {
 	while(t--){
 	    int n,m;
 	    cin>>n>>m;
-	    for(int &x)
+	    vector<int>a(n),b(m);
+	    for(int i=0;i<n;i++) cin>>a[i];
+	    for(int i=0;i<m;i++) cin>>b[i];
+	    unordered_map<int,int>freq;
+	    int ans=0;
+	    for(int x:a) freq[x]++;
+	    for(int i=0;i<m;i++){
+	        if(freq[b[i]]>b[i]) freq.erase
+	    }
 	}
 
 }
