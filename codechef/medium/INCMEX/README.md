@@ -58,7 +58,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T16:13:20.611Z  
+**Submitted:** 2026-12-09T16:20:29.916Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -75,14 +75,13 @@ int main() {
 	    for(int &x:nums) cin>>x;
 	    long long total=1;
 	    const long long mod = 998244353;
-	    int curr_max=0;
-	    int cnt=0;
+	    stack<int>st;
 	    for(int i=n-1;i>=0;i--){
-	        if(nums[i]>curr_max){
-	            curr_max=nums[i];
-	            cnt++;
+	        while(!st.empty() && st.top()<=nums[i]){
+	            st.pop();
 	        }
-	        total=(total*cnt)%mod;
+	        st.push(nums[i]);
+	        total=(total*st.size())%mod;
 	    }
 	    cout<<total<<endl;
 	}
