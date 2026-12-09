@@ -64,7 +64,7 @@ So the customers leave in the order $2, 4, 1, 3$.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T14:51:20.125Z  
+**Submitted:** 2026-12-09T14:54:19.815Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -79,13 +79,13 @@ int main() {
 	    cin>>n;
 	    vector<int>nums(n);
 	    for(int &x:nums) cin>>x;
-	    vector<pair<int,int>>pep(n);
+	    vector<pair<int,int>>p;
 	    for(int i=0;i<n;i++){
-	        pep[i].second=i+1;
+	        p.push_back({nums[i],i+1});
 	    }
-	    sort(pep.begin(),pep.end());
+	    sort(p.begin(),p.end());
 	    for(int i=0;i<n;i++){
-	        cout<<pep[i].second;
+	        cout<<p[i].second<<" ";
 	    }
 	    cout<<endl;
 	}
