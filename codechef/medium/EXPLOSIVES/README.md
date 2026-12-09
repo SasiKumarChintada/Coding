@@ -67,7 +67,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:33:57.711Z  
+**Submitted:** 2026-12-09T15:40:32.115Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -83,14 +83,13 @@ int main() {
 	    vector<int>a(n),b(m);
 	    for(int i=0;i<n;i++) cin>>a[i];
 	    for(int i=0;i<m;i++) cin>>b[i];
-	    unordered_map<int,int>freq;
-	    int ans=0;
+	    map<int,int>freq;
 	    for(int x:a) freq[x]++;
 	    sort(b.rbegin(),b.rend());
 	    int ans=0;
 	    int total=n;
 	    for(int x:b){
-	        int op1=0;
+	        int op1=0; 
 	        for(auto &p:freq){
 	            if(p.first<=x) op1+=p.second;
 	        }
@@ -103,17 +102,32 @@ int main() {
 	                    total-=it->second;
 	                    it=freq.erase(it);
 	                }
+	                else break;
 	            }
 	        }
 	        else{
 	            int rem=op2;
 	            total-=rem;
 	            while(rem>0 && !freq.empty()){
-	                if(it)
+	                auto it = --freq.end();
+	                if(it->second<=rem){
+	                    rem-=it->second;
+	                    freq.erase(it);
+	                }
+	                else{
+	                    it->second-=rem;
+	                    rem=0;
+	                }
 	            }
 	        }
 	    }
-
+	    if(total==0){
+	        cout<<ans-1<<endl;
+	    }
+	    else{
+	        cout<<-1<<endl;
+	    }
+}
 }
 
 ```
