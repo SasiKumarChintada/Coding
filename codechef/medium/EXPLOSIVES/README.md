@@ -67,7 +67,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:40:32.115Z  
+**Submitted:** 2026-12-09T16:29:07.083Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -85,6 +85,7 @@ int main() {
 	    for(int i=0;i<m;i++) cin>>b[i];
 	    map<int,int>freq;
 	    for(int x:a) freq[x]++;
+	    sort(a.begin(),a.end());
 	    sort(b.rbegin(),b.rend());
 	    int ans=0;
 	    int total=n;
