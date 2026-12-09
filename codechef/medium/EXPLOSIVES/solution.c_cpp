@@ -13,6 +13,7 @@ int main() {
 	    for(int i=0;i<m;i++) cin>>b[i];
 	    map<int,int>freq;
 	    for(int x:a) freq[x]++;
+	    sort(a.begin(),a.end());
 	    sort(b.rbegin(),b.rend());
 	    int ans=0;
 	    int total=n;
