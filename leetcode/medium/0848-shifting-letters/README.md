@@ -1,0 +1,77 @@
+# Shifting Letters
+
+![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
+
+## Problem
+
+You are given a string `s` of lowercase English letters and an integer array `shifts` of the same length.
+
+Call the `shift()` of a letter, the next letter in the alphabet, (wrapping around so that `'z'` becomes `'a'`).
+
+- For example, shift('a') = 'b', shift('t') = 'u', and shift('z') = 'a'.
+
+Now for each `shifts[i] = x`, we want to shift the first `i + 1` letters of `s`, `x` times.
+
+Return  *the final string after all such shifts to s are applied*.
+
+ 
+
+Original
+C++
+ **Example 1:** 
+
+```
+Input: s = "abc", shifts = [3,5,9]
+Output: "rpl"
+Explanation: We start with "abc".
+After shifting the first 1 letters of s by 3, we have "dbc".
+After shifting the first 2 letters of s by 5, we have "igc".
+After shifting the first 3 letters of s by 9, we have "rpl", the answer.
+
+```
+
+ **Example 2:** 
+
+```
+Input: s = "aaa", shifts = [1,2,3]
+Output: "gfd"
+
+```
+
+ 
+
+ **Constraints:** 
+
+- 1 <= s.length <= 105
+- s consists of lowercase English letters.
+- shifts.length == s.length
+- 0 <= shifts[i] <= 109
+
+## Solution
+
+**Language:** C++  
+**Runtime:** 7 ms (beats 29.88%)  
+**Memory:** 76.9 MB (beats 18.65%)  
+**Submitted:** 2026-12-13T15:37:28.879Z  
+
+```cpp
+class Solution {
+public:
+    string shiftingLetters(string s, vector<int>& nums) {
+        int n=s.size();
+        vector<long long>suff(n);
+        suff[n-1]=nums[n-1];
+        for(int i=n-2;i>=0;i--){
+            suff[i]=suff[i+1]+nums[i];
+        }
+        for(int i=0;i<n;i++){
+            s[i]=char((s[i]-'a'+suff[i])%26+'a');
+        }
+        return s;
+    }
+};
+```
+
+---
+
+[View on LeetCode](https://leetcode.com/problems/shifting-letters/)
