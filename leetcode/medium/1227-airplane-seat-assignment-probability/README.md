@@ -1,0 +1,60 @@
+# Airplane Seat Assignment Probability
+
+![Difficulty](https://img.shields.io/badge/Difficulty-Medium-yellow)
+
+## Problem
+
+`n` passengers board an airplane with exactly `n` seats. The first passenger has lost the ticket and picks a seat randomly. But after that, the rest of the passengers will:
+
+- Take their own seat if it is still available, and
+- Pick other seats randomly when they find their seat occupied
+
+Return *the probability that the* `nth` *person gets his own seat*.
+
+ 
+
+Original
+C++
+ **Example 1:** 
+
+```
+Input: n = 1
+Output: 1.00000
+Explanation: The first person can only get the first seat.
+```
+
+ **Example 2:** 
+
+```
+Input: n = 2
+Output: 0.50000
+Explanation: The second person has a probability of 0.5 to get the second seat (when first person gets the first seat).
+
+```
+
+ 
+
+ **Constraints:** 
+
+- `1 <= n <= 105`
+
+## Solution
+
+**Language:** C++  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 8 MB (beats 39.37%)  
+**Submitted:** 2026-12-27T03:39:26.072Z  
+
+```cpp
+class Solution {
+public:
+    double nthPersonGetsNthSeat(int n) {
+        if(n==1) return 1.00000;
+        else return 0.50000;
+    }
+};   
+```
+
+---
+
+[View on LeetCode](https://leetcode.com/problems/airplane-seat-assignment-probability/)
