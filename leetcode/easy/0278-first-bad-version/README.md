@@ -12,6 +12,8 @@ You are given an API `bool isBadVersion(version)` which returns whether `version
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -37,35 +39,25 @@ Output: 1
 
  **Constraints:** 
 
-- 1 <= bad <= n <= 231 - 1
+- `1 <= bad <= n <= 231 - 1`
 
 ## Solution
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 7.8 MB (beats 92.25%)  
-**Submitted:** 2026-11-03T18:20:03.082Z  
+**Memory:** 7.9 MB (beats 67.24%)  
+**Submitted:** 2027-01-01T16:54:52.569Z  
 
 ```cpp
-// The API isBadVersion is defined for you.
-// bool isBadVersion(int version);
+                low=mid+1;
+            if(isBadVersion(mid)==false){
+            int mid=low+(high-low)/2;
+        while(low<=high){
+        int high=n;
+        int low=1;
+    int firstBadVersion(int n) {
+            }
 
-// The API isBadVersion is defined for you.
-// bool isBadVersion(int version);
-
-class Solution {
-public:
-    int firstBadVersion(int n) {
-        int low=1;
-        int high=n;
-        while(low<high){
-            int mid=low+(high-low)/2;
-            if(isBadVersion(mid)) high=mid;
-            else low=mid+1;
-        }
-        return low;
-    }
-};
 ```
 
 ---
